@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluegum Dog Walking</title>
+<meta name="claude:search" content="A one-page demo website for a fictional local dog walking service, showing the Starter website package. It has an illustrated park hero, three walk options with prices, how it works, service area and a call or text button. Warm eucalyptus and sunshine colours.">
+<meta name="description" content="Bluegum Dog Walking: friendly local dog walks, solo or small groups. Demo website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#12201c);--ink:light-dark(#17302a,#eef6f2);--soft:light-dark(#eaf3ee,#1b2e28);--gum:#2e6b5a;--sun:#ffc43d;--rose:#ef6f5e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,4.5vw,46px)}
+a{color:inherit}
+.demo{background:#111;color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:var(--sun);font-weight:700}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{background:var(--gum);color:#fff;padding:12px max(5vw,16px)}
+nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav b{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600}
+nav div{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+nav div a{text-decoration:none;padding:10px 0}
+.hero{background:var(--gum);color:#fff;padding-top:24px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(42px,6.5vw,72px)}
+.hero p{font-size:19px;max-width:30em;color:#e1f0ea}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--sun);color:#1d1600;font-weight:700;text-decoration:none;margin:8px 10px 0 0}
+.btn.o{background:none;color:#fff;border:2px solid #fff}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero svg{width:100%;height:auto;display:block}
+.walks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:24px}
+.walk{background:var(--soft);border-radius:24px;padding:28px}
+.walk .p{font-family:Fredoka,sans-serif;font-size:56px;line-height:1;color:var(--gum)}
+:root[data-theme=dark] .walk .p{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .walk .p{color:var(--sun)}}
+.walk .p small{font-size:18px}
+.walk.hot{background:var(--sun);color:#1d1600}
+.walk.hot .p{color:#1d1600!important}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:24px}
+.steps div{border-top:4px solid var(--rose);padding-top:14px}
+.steps b{font-family:Fredoka,sans-serif;font-size:24px;display:block}
+.area{background:var(--soft)}
+.area .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.chips li{background:var(--bg);border-radius:999px;padding:8px 16px;font-weight:700}
+.call{background:var(--rose);color:#fff;text-align:center}
+.call .ph{font-family:Fredoka,sans-serif;font-size:clamp(38px,7vw,64px);text-decoration:none;display:inline-block}
+footer{background:#0d1a16;color:#b9cfc6;padding:24px max(5vw,16px);font-size:14px;text-align:center}
+@media(max-width:760px){.hero .in,.area .in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website, Starter package. Business and details are made up. <a href="../">See all website packages</a></div>
+<nav><div class="in"><b>Bluegum Dog Walking</b><div><a href="#walks">Walks</a><a href="#how">How it works</a><a href="#area">Area</a><a href="#call">Book</a></div></div></nav>
+
+<header class="hero band">
+ <div class="in">
+  <div>
+   <h1>Happy dogs, tired tails</h1>
+   <p>Friendly neighbourhood walks for dogs of every size. Solo or in small groups of four, with a photo update after every walk.</p>
+   <a class="btn" href="#call">Book a meet and greet</a><a class="btn o" href="#walks">See prices</a>
+  </div>
+  <svg viewBox="0 0 600 420" role="img" aria-label="Illustration of a dog walker with two dogs in a park under gum trees">
+   <rect width="600" height="420" rx="28" fill="#cfe9f2"/>
+   <circle cx="470" cy="90" r="46" fill="#ffc43d"/>
+   <path d="M0 260 Q150 200 300 250 T600 230 V420 H0Z" fill="#9fcfb3"/>
+   <path d="M0 300 Q200 260 380 300 T600 290 V420 H0Z" fill="#6fae8b"/>
+   <path d="M0 350 Q250 320 600 345 V420 H0Z" fill="#4f8f6e"/>
+   <rect x="96" y="140" width="16" height="150" fill="#d9c7b0"/><rect x="104" y="140" width="8" height="150" fill="#b8a48b"/>
+   <ellipse cx="104" cy="130" rx="70" ry="54" fill="#3f7d66"/><ellipse cx="80" cy="112" rx="40" ry="30" fill="#5a9a80"/>
+   <rect x="506" y="170" width="12" height="110" fill="#d9c7b0"/>
+   <ellipse cx="512" cy="162" rx="52" ry="40" fill="#3f7d66"/><ellipse cx="496" cy="150" rx="28" ry="20" fill="#5a9a80"/>
+   <ellipse cx="300" cy="372" rx="160" ry="14" fill="#2e6b5a" opacity=".45"/>
+   <rect x="286" y="250" width="16" height="116" rx="7" fill="#22323a"/><rect x="308" y="250" width="16" height="116" rx="7" fill="#2c3e47"/>
+   <rect x="276" y="168" width="58" height="96" rx="22" fill="#ef6f5e"/><path d="M318 170 Q334 180 334 210 V250 H318Z" fill="#d6564a"/>
+   <circle cx="305" cy="142" r="26" fill="#f2c7a5"/><path d="M279 138 Q282 110 307 112 Q332 114 331 138 Q318 126 296 128Z" fill="#3b2a20"/>
+   <path d="M282 196 Q250 230 224 262" stroke="#ef6f5e" stroke-width="14" stroke-linecap="round" fill="none"/>
+   <path d="M330 196 Q366 228 392 268" stroke="#d6564a" stroke-width="14" stroke-linecap="round" fill="none"/>
+   <path d="M224 262 Q200 300 178 318" stroke="#17302a" stroke-width="3" fill="none"/>
+   <path d="M392 268 Q420 300 440 316" stroke="#17302a" stroke-width="3" fill="none"/>
+   <ellipse cx="160" cy="334" rx="46" ry="22" fill="#c98a4b"/><ellipse cx="160" cy="342" rx="40" ry="12" fill="#a86d36"/>
+   <rect x="124" y="340" width="10" height="28" rx="4" fill="#a86d36"/><rect x="186" y="340" width="10" height="28" rx="4" fill="#a86d36"/>
+   <circle cx="200" cy="312" r="20" fill="#c98a4b"/><path d="M196 296 Q190 280 204 288Z" fill="#7a4a22"/><circle cx="208" cy="310" r="3" fill="#17302a"/><circle cx="219" cy="316" r="4" fill="#17302a"/>
+   <path d="M116 326 Q98 310 104 298" stroke="#c98a4b" stroke-width="8" stroke-linecap="round" fill="none"/>
+   <ellipse cx="460" cy="338" rx="34" ry="18" fill="#2b2b2b"/><ellipse cx="462" cy="344" rx="30" ry="9" fill="#151515"/>
+   <rect x="434" y="342" width="8" height="24" rx="3" fill="#151515"/><rect x="478" y="342" width="8" height="24" rx="3" fill="#151515"/>
+   <circle cx="438" cy="318" r="17" fill="#2b2b2b"/><ellipse cx="428" cy="306" rx="6" ry="10" fill="#151515"/><circle cx="432" cy="316" r="3" fill="#fff"/><ellipse cx="424" cy="322" rx="6" ry="4" fill="#f4f0ea"/>
+   <path d="M492 330 Q510 314 506 300" stroke="#2b2b2b" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="walks"><div class="in">
+ <h2>Pick a walk</h2>
+ <p>All walks include pick-up and drop-off, fresh water and a towel-down on muddy days.</p>
+ <div class="walks">
+  <div class="walk"><h3>Puppy visit</h3><div class="p">$20 <small>/ 20 min</small></div><p>A toilet break, play and cuddles for puppies or older dogs who don't need a long walk.</p></div>
+  <div class="walk hot"><h3>Group walk</h3><div class="p">$28 <small>/ 45 min</small></div><p>Up to four friendly dogs, matched by size and energy. Our most popular walk.</p></div>
+  <div class="walk"><h3>Solo walk</h3><div class="p">$38 <small>/ 45 min</small></div><p>One-on-one time for nervous, reactive or senior dogs, at their own pace.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="in">
+ <h2>How it works</h2>
+ <div class="steps">
+  <div><b>Meet and greet</b>A free 15 minute visit so your dog gets to know us.</div>
+  <div><b>Choose your days</b>Regular weekly walks or one-offs when you're busy.</div>
+  <div><b>Walk and photo</b>A photo and a quick note after every walk.</div>
+  <div><b>Pay monthly</b>One simple invoice at the end of each month.</div>
+ </div>
+</div></section>
+
+<section class="band area" id="area"><div class="in">
+ <div><h2>Where we walk</h2><p>We walk within a short drive of the local parks and trails. Not sure if you're in range? Just ask.</p></div>
+ <ul class="chips"><li>Gumtree Park</li><li>Creek Trail</li><li>Hilltop Reserve</li><li>Wattle Gardens</li><li>Riverside Oval</li><li>Banksia Fields</li></ul>
+</div></section>
+
+<section class="band call" id="call"><div class="in">
+ <h2>Book a free meet and greet</h2>
+ <p>Call or text, Monday to Saturday</p>
+ <a class="ph" href="tel:0491570156">0491 570 156</a>
+ <p>hello@example.com</p>
+</div></section>
+
+<footer>Bluegum Dog Walking is a made-up business for this demo. Website by KK Web Studio.</footer>
+</body>
+</html>
