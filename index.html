@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JIOR Junior</title>
-<meta name="claude:search" content="The junior web design arm of a small local business, run by a young apprentice with a mentor. It shows three website packages at low, mid and high price points, each with a live demo site to click through: a one-page service site, a café site and an online shop. It covers what each package includes, how the process works, an optional care plan, FAQs and a call or text number. Near-black layout with an elegant serif, matching its parent brand, and silver chrome highlights.">
+<meta name="claude:search" content="The junior web design arm of a small local business, run by a young apprentice with a mentor. It shows three website packages at low, mid and high price points, each with a live demo site to click through: a one-page service site, a multi-page café site and an online shop with checkout, plus a choice of simple, modern or executive looks. It covers what each package includes, how the process works, an optional care plan, FAQs and a call or text number. Near-black layout with an elegant serif, matching its parent brand, and silver chrome highlights.">
 <meta name="description" content="JIOR Junior: websites for local businesses. Starter from $299, Business $699, Online shop $1,499. See live demos. Call or text 0422 012 708.">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,28 +74,46 @@ details p{margin:.5em 0 0;color:#d9dadb}
 .ph{font:300 clamp(40px,7.5vw,76px)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;display:inline-block;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
 footer{padding:24px max(5vw,16px);font-size:14px;text-align:center;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:820px){.hero .in,.faq .in{grid-template-columns:1fr}}
+.bar{display:flex;gap:5px;align-items:center;height:18px;padding:0 8px;background:#2a2a28}
+.bar i{width:7px;height:7px;border-radius:50%;background:#6b6b67}
+.win img,.thumb img,.look img{display:block;width:100%;height:auto}
+.tier .try{justify-content:center;margin:4px 0 6px}
+.tier:not(.pop) .try{background:none;color:var(--ink);border:1px solid var(--si)}
+.tryit{font-size:15px;color:var(--mute);margin:0 0 16px}
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:28px}
+.look{display:block;text-decoration:none;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+.look b{display:block;font:400 30px Marcellus,serif;margin:18px 20px 4px}
+.look span{display:block;color:var(--mute);margin:0 20px 10px}
+.look u{display:block;margin:0 20px 20px;color:var(--si)}
+.look:hover{border-color:var(--si)}
 </style>
 </head>
 <body>
-<nav><div class="in"><a class="logo" href="./" aria-label="JIOR Junior home"><b>J I O R</b><span>Junior</span></a><div class="links"><a href="#packages">Packages</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#call">Contact</a></div></div></nav>
+<nav><div class="in"><a class="logo" href="./" aria-label="JIOR Junior home"><b>J I O R</b><span>Junior</span></a><div class="links"><a href="#packages">Packages</a><a href="#styles">Looks</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#call">Contact</a></div></div></nav>
 
 <header class="hero band">
  <div class="in">
   <div>
    <h1>Websites for local businesses, at a local price</h1>
-   <p>Three simple packages, each with a live demo you can click through right now. Pick the one that fits, and your site can be live in one to three weeks.</p>
+   <p>Three simple packages, each with a live demo you can click through right now. Pick what your site needs to do, then choose a look from simple to executive, and your site can be live in one to three weeks.</p>
    <p style="font-size:16px;opacity:.75">Built by Kaayan, a young apprentice entrepreneur, and checked by his mentor at JIOR before it goes live.</p>
-   <a class="btn" href="#packages">See packages and demos</a>
+   <a class="btn" href="#packages">See packages and demos</a><a class="btn o" href="#styles">Browse looks</a>
   </div>
   <div class="stack" id="stack" aria-label="Previews of the three demo websites"></div>
  </div>
 </header>
 
 <section class="band tiers" id="packages"><div class="in">
- <h2>Three packages, one price each</h2>
+ <h2>Pick what your site needs to do</h2>
  <p>A one-off price, no lock-in contract. Your domain name is extra, usually about $25 a year, and stays in your name.</p>
  <div class="tgrid" id="tiers"></div>
  <div class="care"><div><b>Care plan, $20 a month</b><br>Hosting checks, up to 30 minutes of updates a month (new prices, photos, opening hours) and domain renewal reminders. Optional, cancel any time.</div><a class="btn" href="#call" style="margin:0">Ask about it</a></div>
+</div></section>
+
+<section class="band" id="styles"><div class="in">
+ <h2>Then choose a look</h2>
+ <p style="color:var(--mute);max-width:40em">Every package works with every look. Your logo, colours, words and photos go in, so no two sites look the same.</p>
+ <div class="looks" id="looks"></div>
 </div></section>
 
 <section class="band" id="how"><div class="in">
@@ -126,18 +144,24 @@ footer{padding:24px max(5vw,16px);font-size:14px;text-align:center;color:var(--m
  <a class="ph" href="tel:0422012708">0422 012 708</a>
 </div></section>
 
-<footer>The three demo sites use made-up businesses to show what each package looks like.</footer>
+<footer>The demo sites use made-up businesses to show what each package and look can do.</footer>
 
 <script>
 {
 const T=[
- {lv:'Starter',amt:'$299',for:'For a sole trader or local service that needs to be found and called.',href:'dogs/',demo:'Dog walking demo',pal:['#2e6b5a','#ffc43d','#fffdf6','#ef6f5e'],f:['One-page website','Services and prices','Call, text and email buttons','Works on phones','One round of changes','Live in about a week']},
- {lv:'Business',amt:'$699',for:'For a shop, café or trade that wants customers to see more before they visit.',href:'cafe/',demo:'Café demo',pop:1,pal:['#4a2340','#7fa33f','#ffffff','#f4a37b'],f:['Up to six sections or pages','Menu or services with prices','Photo gallery','Enquiry form to your email','Opening hours and map link','Google business profile set up','Two rounds of changes']},
- {lv:'Online shop',amt:'$1,499',for:'For a maker or brand ready to sell online.',href:'shop/',demo:'Candle shop demo',pal:['#1e1e1c','#c4633f','#ffffff','#9fb4a0'],f:['Everything in Business','Up to 20 products','Product filters and cart','Secure checkout with card payments','Email sign-up form','Three rounds of changes','Live in about three weeks']}
+ {lv:'Starter',amt:'$299',for:'For a sole trader or local service that needs to be found and called.',href:'dogs/',img:'dogs',demo:'dog walking demo',tryit:'One scrolling page. Tap the prices and the call button.',f:['One-page website','Services and prices','Call, text and email buttons','Works on phones','One round of changes','Live in about a week']},
+ {lv:'Business',amt:'$699',for:'For a shop, café or trade that wants customers to see more before they visit.',href:'cafe/',img:'cafe',demo:'café demo',pop:1,tryit:'Four real pages. Switch the menu tabs and send a test catering enquiry.',f:['Up to six pages','Menu or services with prices','Photo gallery','Enquiry form to your email','Opening hours and map link','Google business profile set up','Two rounds of changes']},
+ {lv:'Online shop',amt:'$1,499',for:'For a maker or brand ready to sell online.',href:'shop/',img:'shop',demo:'candle shop demo',tryit:'Open a candle, pick a size, add it to the cart and go through checkout.',f:['Everything in Business','Up to 20 products, each with its own page','Filters, cart and free-shipping bar','Checkout with card, Apple Pay and Afterpay','Email sign-up form','Three rounds of changes','Live in about three weeks']}
 ];
-const shot=([a,b,c,d])=>`<svg viewBox="0 0 320 220" aria-hidden="true"><rect width="320" height="220" fill="${c}"/><rect width="320" height="18" fill="#e9e9e6"/><circle cx="12" cy="9" r="4" fill="#ff5f57"/><circle cx="24" cy="9" r="4" fill="#febc2e"/><circle cx="36" cy="9" r="4" fill="#28c840"/><rect x="54" y="4" width="200" height="10" rx="5" fill="#fff"/><rect y="18" width="320" height="104" fill="${a}"/><rect x="16" y="40" width="120" height="14" rx="3" fill="#fff"/><rect x="16" y="60" width="96" height="14" rx="3" fill="#fff"/><rect x="16" y="84" width="110" height="6" rx="3" fill="#ffffff99"/><rect x="16" y="98" width="52" height="14" rx="7" fill="${b}"/><circle cx="236" cy="70" r="38" fill="${b}"/><rect x="196" y="86" width="80" height="30" rx="6" fill="${d}"/><rect x="16" y="136" width="90" height="70" rx="8" fill="${d}" opacity=".35"/><rect x="115" y="136" width="90" height="70" rx="8" fill="${b}" opacity=".45"/><rect x="214" y="136" width="90" height="70" rx="8" fill="${a}" opacity=".25"/></svg>`;
-document.getElementById('stack').innerHTML=T.map((t,i)=>`<a class="win w${i+1}" href="${t.href}" aria-label="${t.demo}">${shot(t.pal)}</a>`).join('');
-document.getElementById('tiers').innerHTML=T.map(t=>`<article class="tier${t.pop?' pop':''}">${t.pop?'<span class="badge">Recommended</span>':''}<a class="thumb" href="${t.href}" aria-label="Open the ${t.demo}">${shot(t.pal)}</a><span class="lv">${t.lv}</span><div class="amt">${t.amt}</div><p class="for">${t.for}</p><ul>${t.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="${t.href}">View ${t.demo.toLowerCase()}</a></article>`).join('');
+const S=[
+ {n:'Simple',img:'dogs',href:'dogs/',d:'Friendly colours, rounded shapes and big buttons. Suits local services and trades.'},
+ {n:'Modern',img:'shop',href:'shop/',d:'Clean white space, crisp type and strong product photos. Suits shops, cafés and makers.'},
+ {n:'Executive',img:'pro',href:'pro/',d:'Dark, refined and editorial, with a classic serif. Suits consultants, firms and professional services.'}
+];
+const frame=(i,alt)=>`<span class="bar"><i></i><i></i><i></i></span><img src="img/${i}.jpg" alt="${alt}" loading="lazy" width="1280" height="800">`;
+document.getElementById('stack').innerHTML=[['dogs','dogs/','Simple style, dog walking demo'],['shop','shop/','Modern style, candle shop demo'],['pro','pro/','Executive style, advisory firm demo']].map(([i,h,a],k)=>`<a class="win w${k+1}" href="${h}">${frame(i,a)}</a>`).join('');
+document.getElementById('tiers').innerHTML=T.map(t=>`<article class="tier${t.pop?' pop':''}">${t.pop?'<span class="badge">Recommended</span>':''}<a class="thumb" href="${t.href}">${frame(t.img,'Screenshot of the '+t.demo)}</a><span class="lv">${t.lv}</span><div class="amt">${t.amt}</div><p class="for">${t.for}</p><a class="btn try" href="${t.href}">Try the live ${t.demo}</a><p class="tryit">${t.tryit}</p><ul>${t.f.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('looks').innerHTML=S.map(x=>`<a class="look" href="${x.href}">${frame(x.img,x.n+' style example')}<b>${x.n}</b><span>${x.d}</span><u>See it live</u></a>`).join('');
 }
 </script>
 </body>

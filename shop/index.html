@@ -4,85 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saltbush Candle Co.</title>
-<meta name="claude:search" content="A demo online shop for a fictional handmade candle brand, showing the Premium website package. Shoppers filter products by scent family, add candles to a working cart drawer, change quantities and see the total and free shipping progress. Clean white and charcoal layout with clay and sage accents and illustrated candle jars.">
+<meta name="claude:search" content="A demo online shop for a fictional handmade candle brand, showing the Premium website package. Shoppers filter products by scent family, open product pages, add candles to a working cart drawer and step through a demo checkout, change quantities and see the total and free shipping progress. Clean white and charcoal layout with clay and sage accents and illustrated candle jars.">
 <meta name="description" content="Saltbush Candle Co.: hand-poured soy candles inspired by the Australian bush. Demo online shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#1e1e1c,#f2f1ee);--soft:light-dark(#f3f2ef,#1f1f1d);--line:light-dark(#e2e0da,#33322f);--char:#1e1e1c;--clay:#c4633f;--sage:#9fb4a0}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:500;line-height:1.05;margin:0 0 .4em}
-h2{font-size:clamp(32px,4.5vw,48px)}
-a{color:inherit}
-button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
-.demo{background:var(--clay);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
-.demo a{color:#fff;font-weight:700}
-.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-nav{background:var(--char);color:#fff;padding:10px max(5vw,16px);position:sticky;top:0;z-index:5}
-nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-nav b{font-size:22px;font-weight:700;letter-spacing:-.01em}
-nav .l{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-nav .l a{text-decoration:none;padding:10px 0}
-#cartBtn{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#fff;color:var(--char);font-weight:700;font-size:16px}
-#cartBtn span{background:var(--clay);color:#fff;border-radius:999px;padding:0 8px;margin-left:6px}
-html{scroll-padding-top:72px}
-.hero{background:var(--char);color:#fff}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(44px,6.5vw,80px);font-weight:300;letter-spacing:-.02em}
-.hero p{font-size:19px;color:#d9d7d1;max-width:30em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--clay);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px;margin:8px 10px 0 0}
-.hero svg{width:100%;height:auto;display:block}
-.perks{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:center;background:var(--sage);color:#17211a;font-weight:500;padding:14px 16px}
-.bar{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;margin-top:24px}
-.card{display:flex;flex-direction:column}
-.card .pic{background:var(--soft);border-radius:18px;overflow:hidden;position:relative}
-.card svg{width:100%;height:auto;display:block}
-.tag{position:absolute;top:12px;left:12px;background:var(--clay);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
-.card h3{font-size:21px;margin:14px 0 2px}
-.card p{margin:0;font-size:15px;opacity:.75}
-.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
-.card .pr{font-weight:700;font-size:19px}
-.add{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:15px;font-weight:700}
-.add:hover{background:var(--ink);color:var(--bg)}
-.story{background:var(--soft)}
-.story .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
-.story b{display:block;font-size:22px;font-weight:500;margin-bottom:4px}
-.news{background:var(--clay);color:#fff;text-align:center}
-.news form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.news input{font:16px Outfit,sans-serif;min-height:48px;padding:10px 16px;border-radius:999px;border:0;width:min(100%,340px)}
-.news .btn{background:var(--char);margin:0}
-footer{background:var(--char);color:#bdbab3;padding:28px max(5vw,16px);font-size:14px;text-align:center}
-#shade{position:fixed;inset:0;background:#0008;z-index:9}
-#drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);color:var(--ink);z-index:10;display:flex;flex-direction:column;box-shadow:-10px 0 40px #0005;transition:transform .25s}
-#drawer[hidden],#shade[hidden]{display:none}
-#drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
-#drawer header button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px}
-#lines{flex:1;overflow:auto;padding:8px 20px}
-.ln{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.ln svg{width:64px;height:64px;border-radius:10px;background:var(--soft)}
-.q{display:flex;align-items:center;gap:6px;margin-top:4px}
-.q button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px}
-.ship{padding:14px 20px;border-top:1px solid var(--line);font-size:15px}
-.meter{height:8px;border-radius:8px;background:var(--soft);margin-top:6px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--sage)}
-.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding:0 20px}
-#drawer .btn{margin:14px 20px 20px}
-#msg{margin:0 20px 16px;font-size:15px;background:var(--soft);padding:12px;border-radius:10px}
-@media(max-width:760px){.hero .in{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){#drawer{transition:none}}
-</style>
+<link rel="stylesheet" href="shop.css">
 </head>
 <body>
-<div class="demo">Demo online shop, Premium package. Products and prices are made up and nothing is for sale. <a href="../">See all website packages</a></div>
+<div class="demo">Demo online shop, Online shop package ($1,499): product pages, filters, cart and a 4-step checkout. Products are made up and nothing is for sale. <a href="../">Back to packages</a></div>
 <nav><div class="in"><b>Saltbush Candle Co.</b><div class="l"><a href="#shop">Shop</a><a href="#story">Our story</a><button id="cartBtn" aria-label="Open cart">Cart<span id="count">0</span></button></div></div></nav>
 
 <header class="hero band">
@@ -131,56 +61,7 @@ footer{background:var(--char);color:#bdbab3;padding:28px max(5vw,16px);font-size
 
 <footer>Saltbush Candle Co. is a made-up brand for this demo. Website by JIOR Junior.</footer>
 
-<div id="shade" hidden></div>
-<aside id="drawer" hidden aria-label="Shopping cart">
- <header><h3 style="margin:0">Your cart</h3><button id="close" aria-label="Close cart">&times;</button></header>
- <div id="lines"></div>
- <div class="ship"><span id="shipTxt"></span><div class="meter"><i id="meter"></i></div></div>
- <div class="tot"><span>Total</span><span id="total">$0</span></div>
- <button class="btn" id="checkout">Checkout</button>
- <p id="msg" hidden>In the real shop this opens secure checkout with card, PayPal or Afterpay. This demo stops here.</p>
-</aside>
-
-<script>
-{
-const P=[
- {id:'lm',n:'Lemon Myrtle',d:'Bright, zesty, clean',f:'Fresh',p:39,c:'#e8d36a',t:'Bestseller'},
- {id:'eu',n:'Eucalyptus Rain',d:'Green, cool, earthy',f:'Fresh',p:39,c:'#9fb4a0'},
- {id:'ss',n:'Sea Salt and Sage',d:'Coastal, light, herbal',f:'Fresh',p:42,c:'#b9d3d8'},
- {id:'wt',n:'Golden Wattle',d:'Honeyed, soft, floral',f:'Floral',p:42,c:'#f0b93a',t:'New'},
- {id:'bo',n:'Boronia Bloom',d:'Sweet, fruity, floral',f:'Floral',p:44,c:'#d79bb0'},
- {id:'sw',n:'Sandalwood Dusk',d:'Warm, creamy, woody',f:'Woody',p:46,c:'#b98b62'},
- {id:'cf',n:'Campfire Night',d:'Smoky, cedar, spice',f:'Woody',p:46,c:'#7d5a45'},
- {id:'gs',n:'Gift set of three',d:'Three mini candles, boxed',f:'Gifts',p:65,c:'#c4633f',t:'Gift'}
-];
-const fams=['All','Fresh','Floral','Woody','Gifts'];
-const jar=(c,s=260)=>`<svg viewBox="0 0 260 260" role="img" aria-hidden="true"><rect width="260" height="260" fill="none"/><ellipse cx="130" cy="222" rx="70" ry="10" fill="#0002"/><rect x="72" y="96" width="116" height="124" rx="18" fill="#8a4424"/><rect x="150" y="96" width="38" height="124" rx="18" fill="#6e3418"/><rect x="66" y="84" width="128" height="20" rx="7" fill="#5a2a14"/><rect x="88" y="132" width="84" height="50" rx="6" fill="#f3f2ef"/><rect x="100" y="146" width="60" height="6" fill="#1e1e1c"/><rect x="108" y="160" width="44" height="5" fill="${c}"/><circle cx="196" cy="60" r="24" fill="${c}" opacity=".9"/><circle cx="60" cy="54" r="12" fill="${c}" opacity=".6"/></svg>`;
-let f='All',cart={};
-try{cart=JSON.parse(localStorage.getItem('saltbush-cart'))||{}}catch(e){}
-const $=i=>document.getElementById(i);
-const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
-const drawChips=()=>{$('chips').innerHTML=fams.map(x=>`<button aria-pressed="${x===f}">${x}</button>`).join('')};
-const drawGrid=()=>{$('grid').innerHTML=P.filter(p=>f==='All'||p.f===f).map(p=>`<article class="card"><div class="pic">${p.t?`<span class="tag">${p.t}</span>`:''}${jar(p.c)}</div><h3>${p.n}</h3><p>${p.d}</p><div class="ft"><span class="pr">${money(p.p)}</span><button class="add" data-id="${p.id}">Add to cart</button></div></article>`).join('')};
-const drawCart=()=>{
- const ids=Object.keys(cart).filter(k=>cart[k]>0&&P.some(p=>p.id===k));
- const sum=ids.reduce((s,k)=>s+cart[k]*P.find(p=>p.id===k).p,0);
- $('count').textContent=ids.reduce((s,k)=>s+cart[k],0);
- $('lines').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id===k);return `<div class="ln">${jar(p.c)}<div><b>${p.n}</b><div class="q"><button data-q="${k}" data-d="-1" aria-label="One less">&minus;</button><span>${cart[k]}</span><button data-q="${k}" data-d="1" aria-label="One more">+</button></div></div><b>${money(p.p*cart[k])}</b></div>`}).join(''):'<p>Your cart is empty.</p>';
- $('total').textContent=money(sum);
- const left=80-sum;$('shipTxt').textContent=left>0?`Add ${money(left)} more for free shipping`:'You get free shipping';
- $('meter').style.width=Math.min(100,sum/80*100)+'%';
- try{localStorage.setItem('saltbush-cart',JSON.stringify(cart))}catch(e){}
-};
-const open=o=>{$('drawer').hidden=$('shade').hidden=!o;if(o)$('close').focus();else $('msg').hidden=true};
-$('chips').addEventListener('click',e=>{if(e.target.matches('button')){f=e.target.textContent;drawChips();drawGrid()}});
-$('grid').addEventListener('click',e=>{const id=e.target.dataset.id;if(id){cart[id]=(cart[id]||0)+1;drawCart();e.target.textContent='Added';setTimeout(()=>e.target.textContent='Add to cart',1200)}});
-$('lines').addEventListener('click',e=>{const k=e.target.dataset.q;if(k){cart[k]=Math.max(0,cart[k]+ +e.target.dataset.d);drawCart()}});
-$('cartBtn').onclick=()=>open(true);$('close').onclick=()=>open(false);$('shade').onclick=()=>open(false);
-addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
-$('checkout').onclick=()=>{$('msg').hidden=false};
-$('nf').addEventListener('submit',e=>{e.preventDefault();$('nok').hidden=false;e.target.reset()});
-drawChips();drawGrid();drawCart();
-}
-</script>
+<script src="shop.js"></script>
+<script>{const f=document.getElementById("nf");f.addEventListener("submit",e=>{e.preventDefault();document.getElementById("nok").hidden=false;f.reset()})}</script>
 </body>
 </html>

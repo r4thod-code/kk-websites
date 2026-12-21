@@ -68,11 +68,18 @@ form .btn{background:var(--fig);color:#fff;justify-self:start}
 #ok{grid-column:1/-1;background:var(--leaf);color:#14200a;border-radius:10px;padding:14px;font-weight:600}
 footer{background:var(--fig);color:#ecdbe7;padding:28px max(5vw,16px);font-size:14px;text-align:center}
 @media(max-width:760px){.hero .in,.cater .in{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+.cur{border-bottom:2px solid var(--leaf)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
+.feat a{display:block;background:var(--soft);border-radius:16px;padding:22px;text-decoration:none}
+.feat b{font-family:"DM Serif Display",serif;font-size:26px;font-weight:400;display:block}
+.pagehead{background:var(--fig);color:#fff;padding-block:clamp(32px,5vw,56px)}
+.pagehead h1{font-size:clamp(40px,6vw,64px);margin:0}
+.pagehead p{color:#ecdbe7;margin:.4em 0 0}
 </style>
 </head>
 <body>
-<div class="demo">Demo website, Business package. Café, menu and details are made up. <a href="../">See all website packages</a></div>
-<nav><div class="in"><b>Little Fig</b><div><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a><a href="#catering">Catering</a></div></div></nav>
+<div class="demo">Demo website, Business package ($699): 4 pages, tabbed menu, photo gallery, enquiry form, opening hours. Details are made up. <a href="../">Back to packages</a></div>
+<nav><div class="in"><b><a href="index.html" style="text-decoration:none">Little Fig</a></b><div><a href="index.html" class="cur" aria-current="page">Home</a><a href="menu.html">Menu</a><a href="catering.html">Catering</a><a href="contact.html">Visit</a></div></div></nav>
 
 <header class="hero band">
  <div class="in">
@@ -80,7 +87,7 @@ footer{background:var(--fig);color:#ecdbe7;padding:28px max(5vw,16px);font-size:
    <span class="open" id="open">Open today 7am to 3pm</span>
    <h1>Slow mornings, good coffee</h1>
    <p>A small corner café baking everything in-house, from sourdough to fig and walnut loaf. Eat in, take away or let us cater your next event.</p>
-   <a class="btn" href="#menu">See the menu</a><a class="btn o" href="#catering">Catering enquiry</a>
+   <a class="btn" href="menu.html">See the menu</a><a class="btn o" href="catering.html">Catering enquiry</a>
   </div>
   <svg viewBox="0 0 600 460" role="img" aria-label="Illustration of a latte, a croissant and a fig on a café table">
    <rect width="600" height="460" rx="28" fill="#6b345e"/>
@@ -104,65 +111,43 @@ footer{background:var(--fig);color:#ecdbe7;padding:28px max(5vw,16px);font-size:
  </div>
 </header>
 
-<section class="band" id="menu"><div class="in">
- <h2>Menu</h2>
- <div class="tabs" role="tablist" id="tabs"></div>
- <div class="menu" id="list"></div>
- <p style="font-size:14px;opacity:.75;margin-top:18px">Gluten-free bread available. Please tell us about any allergies when you order.</p>
-</div></section>
-
+<section class="band"><div class="in"><h2>This week at Little Fig</h2><div class="feat">
+<a href="menu.html"><b>Fig and ricotta toast</b>Our signature, on house fig and walnut loaf. See the full menu.</a>
+<a href="catering.html"><b>Office catering</b>Morning tea platters for ten to a hundred people. Get a quote.</a>
+<a href="contact.html"><b>Open seven days</b>Weekdays from 7am, weekends from 8am. Find us and see our hours.</a>
+</div></div></section>
 <section class="band gal" id="gallery"><div class="in">
  <div class="row"><h2>Inside Little Fig</h2><div class="arrows"><button id="prev" aria-label="Previous picture">&larr;</button> <button id="next" aria-label="Next picture">&rarr;</button></div></div>
  <p style="margin:0">The real site shows the café's own photos here.</p>
  <div class="track" id="track" tabindex="0" aria-label="Gallery"></div>
 </div></section>
 
-<section class="band info" id="visit"><div class="in">
- <div><h2>Visit us</h2><table class="hours" id="hours"></table><p>12 Fig Tree Lane, Northbrook<br>(03) 5550 1234</p></div>
- <div><h2>Good to know</h2>
-  <details><summary>Do you take bookings?</summary><p>For groups of six or more, yes. Smaller tables are walk-in.</p></details>
-  <details><summary>Are dogs welcome?</summary><p>Always, at our outdoor tables. Water bowls are by the door.</p></details>
-  <details><summary>Is there parking?</summary><p>Free two-hour street parking right out front.</p></details>
-  <details><summary>Do you have vegan options?</summary><p>Yes, several dishes are vegan and we stock oat and soy milk.</p></details>
- </div>
-</div></section>
-
-<section class="band cater" id="catering"><div class="in">
- <div><h2>Catering for events</h2><p>Morning teas, office lunches and birthday platters, from ten to a hundred people. Send us the details and we'll reply within a day with a quote.</p></div>
- <form id="f">
-  <label>Name<input id="nm" name="name" required autocomplete="name"></label>
-  <label>Email<input id="em" name="email" type="email" required autocomplete="email"></label>
-  <label>Event date<input id="dt" name="date" type="date"></label>
-  <label>Guests<select id="gu" name="guests"><option>10 to 20</option><option>20 to 50</option><option>50 to 100</option></select></label>
-  <label class="w">What do you need?<textarea id="ms" name="message" rows="4"></textarea></label>
-  <button class="btn" type="submit">Send enquiry</button>
-  <div id="ok" hidden>Thanks! In the real site this goes straight to the café's inbox. This demo doesn't send anything.</div>
- </form>
-</div></section>
 
 <footer>Little Fig Café is a made-up business for this demo. Website by JIOR Junior.</footer>
 
 <script>
 {
 const menu={Breakfast:[["Smashed avo","Sourdough, feta, lemon, chilli",19],["Big breakfast","Eggs, bacon, mushrooms, tomato, toast",24],["Fig and ricotta toast","Fig loaf, whipped ricotta, honey",16],["Bircher bowl","Oats, apple, yoghurt, berries",14]],Lunch:[["Chicken schnitzel roll","Slaw, aioli, pickles",18],["Pumpkin and feta salad","Quinoa, rocket, seeds",17],["Soup of the day","With buttered sourdough",14],["Toasted reuben","Corned beef, sauerkraut, swiss",17]],Coffee:[["Flat white or latte","Regular or large",5.2],["Long black","",4.8],["Chai latte","House-made spice blend",5.5],["Hot chocolate","",5.5]],Bakery:[["Croissant","Baked every morning",6],["Fig and walnut loaf slice","Toasted with butter",7],["Banana bread","",7],["Lemon tart","",8]]};
-const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+const $=i=>document.getElementById(i);
+const tabs=$('tabs'),list=$('list');
+if(tabs){
 const show=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.textContent===k));list.innerHTML=menu[k].map(([n,d,p])=>`<div class="item"><div><b>${n}</b>${d?`<p>${d}</p>`:''}</div><span>$${p.toFixed(p%1?2:0)}</span></div>`).join('')};
 tabs.innerHTML=Object.keys(menu).map(k=>`<button role="tab">${k}</button>`).join('');
 tabs.addEventListener('click',e=>{if(e.target.matches('button'))show(e.target.textContent)});
-show('Breakfast');
+show('Breakfast');}
 const pics=[["The front counter","#86497a","#f4a37b"],["Fresh sourdough","#c4842a","#f3e2cf"],["Outdoor tables","#5e8a2e","#b9e3f2"],["Latte art","#8a5a3c","#fff"],["Weekend brunch","#4a2340","#7fa33f"]];
-const track=document.getElementById('track');
-track.innerHTML=pics.map(([c,a,b],i)=>`<figure><svg viewBox="0 0 340 240" role="img" aria-label="${c}"><rect width="340" height="240" fill="${a}"/><circle cx="${80+i*40}" cy="${90+i*8}" r="${50+i*6}" fill="${b}" opacity=".85"/><rect x="0" y="170" width="340" height="70" fill="#00000033"/><rect x="${190-i*20}" y="60" width="${90+i*6}" height="110" rx="12" fill="${b}" opacity=".5"/></svg><figcaption>${c}</figcaption></figure>`).join('');
+const track=$('track');
+if(track){track.innerHTML=pics.map(([c,a,b],i)=>`<figure><svg viewBox="0 0 340 240" role="img" aria-label="${c}"><rect width="340" height="240" fill="${a}"/><circle cx="${80+i*40}" cy="${90+i*8}" r="${50+i*6}" fill="${b}" opacity=".85"/><rect x="0" y="170" width="340" height="70" fill="#00000033"/><rect x="${190-i*20}" y="60" width="${90+i*6}" height="110" rx="12" fill="${b}" opacity=".5"/></svg><figcaption>${c}</figcaption></figure>`).join('');
 const step=d=>track.scrollBy({left:d*track.firstElementChild.offsetWidth,behavior:'smooth'});
-document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
-track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});}
 const hrs=[["Monday","7am to 3pm"],["Tuesday","7am to 3pm"],["Wednesday","7am to 3pm"],["Thursday","7am to 3pm"],["Friday","7am to 3pm"],["Saturday","8am to 2pm"],["Sunday","8am to 2pm"]];
 const today=(new Date().getDay()+6)%7;
-document.getElementById('hours').innerHTML=hrs.map(([d,h],i)=>`<tr${i===today?' style="font-weight:700"':''}><td>${d}${i===today?' (today)':''}</td><td>${h}</td></tr>`).join('');
-document.getElementById('open').textContent='Open today '+hrs[today][1];
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.reset()});
+if($('hours'))$('hours').innerHTML=hrs.map(([d,h],i)=>`<tr${i===today?' style="font-weight:700"':''}><td>${d}${i===today?' (today)':''}</td><td>${h}</td></tr>`).join('');
+if($('open'))$('open').textContent='Open today '+hrs[today][1];
+if($('f'))$('f').addEventListener('submit',e=>{e.preventDefault();$('ok').hidden=false;e.target.reset()});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
 </body>
 </html>
