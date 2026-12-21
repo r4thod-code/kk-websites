@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saltbush Candle Co.</title>
-<meta name="claude:search" content="A demo online store for a fictional premium candle brand, showing the Online shop package in a Modern look. Shoppers browse collections, filter products, open product pages, add candles to a working cart drawer and step through a demo checkout. Clean white editorial layout with warm studio product renders and a dark brand story band.">
+<meta name="claude:search" content="A demo online store for a fictional premium candle brand, showing the Online shop package in a Modern look. Shoppers browse collections, filter products, open product pages, add candles to a working cart drawer and step through a demo checkout. Clean white editorial layout with candle photography, studio product renders and a dark brand story band.">
 <meta name="description" content="Saltbush Candle Co.: hand-poured soy candles inspired by the Australian bush. Demo online shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,12 +20,12 @@
  <div class="copy">
   <span class="kick">The winter collection is here</span>
   <h1>Scent of the bush after rain</h1>
-  <p>Hand-poured soy candles in reusable amber glass, scented with native botanicals. Made in small batches in Melbourne.</p>
+  <p>Hand-poured soy candles in reusable glass, scented with native botanicals. Made in small batches in Melbourne.</p>
   <a class="btn" href="#shop">Shop the collection</a>
  </div>
- <div class="art" id="heroArt" role="img" aria-label="Three amber candle jars on a warm stone surface, one lit, with eucalyptus sprigs"></div>
+ <div class="art"><img src="../img/ph/shop-hero.jpg" alt="A lit candle in a glass jar beside a small plant, surrounded by soft fairy lights" fetchpriority="high"></div>
 </header>
-<div class="perks"><span>Hand-poured in small batches</span><span>Clean-burning soy wax</span><span>Reusable amber glass</span><span>Plastic-free packaging</span></div>
+<div class="perks"><span>Hand-poured in small batches</span><span>Clean-burning soy wax</span><span>Reusable glass jars</span><span>Plastic-free packaging</span></div>
 
 <section class="band" id="collections"><div class="in">
  <div class="head"><h2>Shop by mood</h2><p>Four scent families, from bright to smoky.</p></div>
@@ -38,7 +38,7 @@
 </div></section>
 
 <section class="story" id="story">
- <div class="art" id="storyArt" role="img" aria-label="A lit candle glowing in a dark room"></div>
+ <div class="art"><img src="../img/ph/shop-story.jpg" alt="A candle glowing on a cosy throw" loading="lazy"></div>
  <div class="copy">
   <h2>Small batch, slow made</h2>
   <p>Every candle is poured by hand, cured for two weeks and trimmed before it ships, so the first burn is as good as the last.</p>
@@ -69,8 +69,6 @@
 <script>
 {
 const {jarG,sprig,mix,P}=window.SB;
-document.getElementById('heroArt').innerHTML=`<svg viewBox="0 0 700 620" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="hw" cx=".55" cy=".45"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient></defs><rect width="700" height="620" fill="#dcc6aa"/><rect width="700" height="620" fill="url(#hw)"/><path d="M0 430H700V620H0Z" fill="#c9ad8c"/><path d="M0 430H700" stroke="#e8d6bd" stroke-width="3"/>${sprig(120,470,-18)}${sprig(150,470,6,'#9cb19a')}${jarG('#9fb4a0','Eucalyptus Rain',{x:250,y:500,s:1.05})}${jarG('#e8d36a','Lemon Myrtle',{x:430,y:520,s:1.35,lit:1})}${jarG('#b98b62','Sandalwood Dusk',{x:590,y:488,s:.85})}${sprig(650,500,24,'#8aa088')}</svg>`;
-document.getElementById('storyArt').innerHTML=`<svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="sg" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#7a5232"/><stop offset=".5" stop-color="#3a2a1d"/><stop offset="1" stop-color="#1b1714"/></radialGradient></defs><rect width="600" height="500" fill="url(#sg)"/><path d="M0 380H600V500H0Z" fill="#14110f" opacity=".7"/>${jarG('#b98b62','Campfire Night',{x:300,y:400,s:1.4,lit:1})}</svg>`;
 const C=[['Fresh','#9fb4a0','eu'],['Floral','#d79bb0','bo'],['Woody','#b98b62','sw'],['Gifts','#c4633f','gs']];
 document.getElementById('cols').innerHTML=C.map(([n,c,id])=>{const p=P.find(x=>x.id===id);return `<a class="col" href="#shop" data-f="${n}"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="${mix(c,'#ffffff',.6)}"/><rect y="340" width="400" height="160" fill="${mix(c,'#ffffff',.42)}"/>${jarG(c,p.n,{x:210,y:380,s:1.15})}</svg><span>${n}</span></a>`}).join('');
 document.getElementById('cols').addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(!a)return;const b=[...document.querySelectorAll('#chips button')].find(x=>x.textContent===a.dataset.f);if(b)b.click()});

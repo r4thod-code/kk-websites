@@ -31,7 +31,7 @@ nav .r{display:flex;justify-content:flex-end}
 .hero h1{font-size:clamp(44px,6vw,86px);font-weight:400;letter-spacing:-.04em}
 .hero p{font-size:18px;color:#4a4a4a;max-width:28em;margin:0 0 28px}
 .hero .art{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 60% 40%,#e9dccb 0%,#d8c3a8 55%,#b99a7a 100%)}
-.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .art img,.story .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .perks{display:flex;gap:12px 48px;flex-wrap:wrap;justify-content:center;border-block:1px solid var(--line);padding:18px 16px;font-size:14px;font-weight:500;color:#4a4a4a}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .col{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;display:flex;align-items:flex-end;padding:24px;text-decoration:none;color:#171717}
