@@ -155,8 +155,8 @@ const T=[
 ];
 const S=[
  {n:'Simple',img:'dogs',href:'dogs/',d:'Friendly colours, rounded shapes and big buttons. Suits local services and trades.'},
- {n:'Modern',img:'shop',href:'shop/',d:'Clean white space, crisp type and strong product photos. Suits shops, cafés and makers.'},
- {n:'Executive',img:'pro',href:'pro/',d:'Dark, refined and editorial, with a classic serif. Suits consultants, firms and professional services.'}
+ {n:'Modern',img:'shop',href:'shop/',d:'Editorial white space, crisp type and studio-style product imagery. Suits shops, cafés and makers.'},
+ {n:'Executive',img:'pro',href:'pro/',d:'Dark, refined and understated, with a light serif and full-width photography. Suits firms and professional services.'}
 ];
 const frame=(i,alt)=>`<span class="bar"><i></i><i></i><i></i></span><img src="img/${i}.jpg" alt="${alt}" loading="lazy" width="1280" height="800">`;
 document.getElementById('stack').innerHTML=[['dogs','dogs/','Simple style, dog walking demo'],['shop','shop/','Modern style, candle shop demo'],['pro','pro/','Executive style, advisory firm demo']].map(([i,h,a],k)=>`<a class="win w${k+1}" href="${h}">${frame(i,a)}</a>`).join('');
